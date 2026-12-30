@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    @apply bg-ivory text-espresso font-sans antialiased;
+    overflow-x: clip;
+    font-variant-numeric: lining-nums tabular-nums;
+    font-feature-settings: "lnum" 1, "tnum" 1;
+  }
+
+  h1, h2, h3, h4, .font-serif {
+    font-variant-numeric: lining-nums tabular-nums;
+    font-feature-settings: "lnum" 1, "tnum" 1;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-espresso text-ivory px-6 py-3 text-xs font-semibold tracking-[0.16em] uppercase transition-all hover:bg-espressoDeep disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 bg-champagne text-espressoDeep px-6 py-3 text-xs font-semibold tracking-[0.16em] uppercase transition-all hover:bg-[#d6ba84] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 border border-espresso/30 text-espresso px-6 py-3 text-xs font-semibold tracking-[0.16em] uppercase transition-all hover:border-espresso hover:bg-espresso hover:text-ivory disabled:opacity-50;
+  }
+
+  .input-luxe {
+    @apply w-full border border-borderWarm bg-white/80 px-4 py-3 text-sm text-espresso outline-none transition-colors placeholder:text-taupe/60 focus:border-espresso focus:bg-white;
+  }
+
+  .label-luxe {
+    @apply block text-[11px] font-semibold uppercase tracking-[0.16em] text-taupe mb-2;
+  }
+
+  .kicker {
+    @apply inline-block text-[11px] font-semibold uppercase tracking-[0.22em] text-champagneDark;
+  }
+}
+
+@keyframes lumiereMarquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.lumiere-marquee {
+  animation: lumiereMarquee 28s linear infinite;
+}
+
+.lumiere-marquee:hover {
+  animation-play-state: paused;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}
